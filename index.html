@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Birthday Surprise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="locked">
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <!-- Password screen -->
+    <div class="lock" id="lock" role="dialog" aria-modal="true" aria-label="Password required">
+      <div class="lockCard">
+        <div class="lockBadge" aria-hidden="true">🎁</div>
+        <h1 class="lockTitle">Enter Password</h1>
+        <p class="lockSubtitle">This surprise is protected.</p>
+
+        <form class="lockForm" id="lockForm" autocomplete="off">
+          <label class="lockLabel" for="password">Password</label>
+          <div class="lockRow">
+            <input
+              class="lockInput"
+              id="password"
+              name="password"
+              type="password"
+              inputmode="text"
+              placeholder="Password"
+              required
+            />
+            <button class="btn primary" type="submit">Unlock</button>
+          </div>
+          <p class="lockError" id="lockError" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Background (uses pic/ assets). Animations show after unlock -->
+    <div class="background" aria-hidden="true">
+      <div class="bgPhoto"></div>
+      <div class="bgBalloons"></div>
+      <div class="bgText"></div>
+      <div class="bgOverlay"></div>
+    </div>
+
+    <!-- Birthday page (hidden until unlocked) -->
+    <main class="page" id="page" aria-hidden="true">
+      <section class="card" aria-label="Birthday greeting">
+        <header class="header">
+          <div class="badge" aria-hidden="true">
+            <img class="badgePhoto" id="badgePhoto" alt="" />
+            <span class="badgeFallback" aria-hidden="true">🎂</span>
+          </div>
+          <p class="kicker" id="kicker">Today is your day</p>
+          <h2 class="title" id="title">Happy Birthday, <span class="name">Naanu</span>!</h2>
+          <p class="subtitle" id="subtitle">
+            Wishing you a year filled with laughter, love, and everything you dream of.
+          </p>
+        </header>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <div class="content">
+          <p class="message" id="message">
+            Happy Birthday, Naanu! May your day be as beautiful as your smile, and your year be full of love, success, and endless happiness.
+          </p>
+
+          <div class="meta">
+            <div class="metaItem">
+              <span class="metaLabel">From</span>
+              <span class="metaValue" id="from">Someone who loves you</span>
+            </div>
+            <div class="metaItem">
+              <span class="metaLabel">Date</span>
+              <span class="metaValue" id="date">—</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="celebrateBtn" type="button">Celebrate</button>
+          </div>
+
+          <p class="hint" id="hint">Tip: Use the Celebrate button for confetti.</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <small>Made with ❤️ for a special birthday</small>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
